@@ -13,7 +13,7 @@ make lint     # golangci-lint run
 make install  # go install ./cmd/miro-cli
 ```
 
-CI (`.github/workflows/ci.yml`) additionally runs `go mod verify`, `go mod tidy` drift check, `govulncheck`, `go vet`, race-enabled tests with coverage, `gosec`, and a goreleaser cross-platform build matrix.
+CI (`.github/workflows/ci.yml`) additionally runs `go mod verify`, `go mod tidy` drift check, `govulncheck`, `go vet`, race-enabled tests with coverage, `gosec`, and a plain `go build` matrix over darwin, linux and windows (amd64 and arm64 each). Goreleaser runs only in `release.yml`.
 
 ## Architecture Overview
 
