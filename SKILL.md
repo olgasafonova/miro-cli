@@ -63,7 +63,7 @@ run `miro-cli <group> --help` for the exact verbs and flags of that group, and
 | Group | What it covers |
 |-------|----------------|
 | `boards` | Create, copy, get, update, delete boards; also `boards diagram` (render a sequence/flowchart from text) |
-| `items` | Generic board items: get, list, update, delete, and bulk update/delete via `--ids-file` / `--patches-file` (pass `-` to read the JSON payload from stdin, e.g. `... \| miro items bulk-delete --ids-file -`) |
+| `items` | Generic board items: get, list, update, delete, and bulk update/delete via `--ids-file` / `--patches-file` (pass `-` to read the JSON payload from stdin, e.g. `... \| miro-cli items bulk-delete --board-id <board_id> --ids-file - --yes`) |
 | `stickies` | Sticky notes |
 | `shapes` | Shapes |
 | `texts` | Text items |
@@ -143,7 +143,7 @@ These global flags are available on every command:
 Example:
 
 ```bash
-miro-cli boards get --agent --select id,name
+miro-cli boards get <board_id> --agent --select id,name
 ```
 
 ### Output shape
