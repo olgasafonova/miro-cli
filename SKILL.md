@@ -1,6 +1,6 @@
 ---
 name: miro-cli
-description: "Hand-authored Cobra CLI for the Miro REST API."
+description: "Reads and changes Miro boards from the shell with the miro-cli binary: boards, stickies, shapes, frames, connectors, tags, comments, docs, Mermaid diagrams and SVG, plus a local SQLite copy of boards for offline SQL and full-text search. Use when a task needs to find, read, create, update, delete, share or export Miro board content from a terminal, script or CI job, or to search board content repeatedly."
 author: "Olga Safonova"
 license: "Apache-2.0"
 argument-hint: "<command> [args]"
@@ -29,31 +29,6 @@ Alternatively, install via Homebrew (`brew install olgasafonova/tap/miro-cli`) o
 
 If `--help` reports "command not found" after install, the install step did not put the binary on `$PATH`. Do not proceed with skill commands until verification succeeds.
 
-<img src="https://content.pstmn.io/47449ea6-0ef7-4af2-bac1-e58a70e61c58/aW1hZ2UucG5n" width="1685" height="593">
-
-### Miro Developer Platform concepts
-
-- New to the Miro Developer Platform? Interested in learning more about platform concepts??
-[Read our introduction page](https://beta.developers.miro.com/docs/introduction) and familiarize yourself with the Miro Developer Platform capabilities in a few minutes.
-
-
-### Getting started with the Miro REST API
-
-- [Quickstart (video):](https://beta.developers.miro.com/docs/try-out-the-rest-api-in-less-than-3-minutes) try the REST API in less than 3 minutes.
-- [Quickstart (article):](https://beta.developers.miro.com/docs/build-your-first-hello-world-app-1) get started and try the REST API in less than 3 minutes.
-
-
-### Miro REST API tutorials
-
-Check out our how-to articles with step-by-step instructions and code examples so you can:
-
-- [Get started with OAuth 2.0 and Miro](https://beta.developers.miro.com/docs/getting-started-with-oauth)
-
-
-### Miro App Examples
-
-Clone our [Miro App Examples repository](https://github.com/miroapp/app-examples) to get inspiration, customize, and explore apps built on top of Miro's Developer Platform 2.0.
-
 ## Command Reference
 
 `miro-cli` is organized into resource groups. Each group is a subcommand tree;
@@ -62,7 +37,7 @@ run `miro-cli <group> --help` for the exact verbs and flags of that group, and
 
 | Group | What it covers |
 |-------|----------------|
-| `boards` | Create, copy, get, update, delete boards; also `boards diagram` (render a sequence/flowchart from text) |
+| `boards` | Find a board: `list` (filter with `--query`), `find <query>` (best single match by name). Then `get`, `create`, `copy`, `update`, `delete`. Read one board: `summary` (metadata plus item counts by type), `content` (metadata, all items, frame hierarchy), `search` (substring match over a board's items), `picture` (preview image URL). Also `boards diagram` (create shapes and connectors from Mermaid flowchart, sequence or mindmap source) and `boards audit` (the same Enterprise audit log as the `audit` group) |
 | `items` | Generic board items: get, list, update, delete, and bulk update/delete via `--ids-file` / `--patches-file` (pass `-` to read the JSON payload from stdin, e.g. `... \| miro-cli items bulk-delete --board-id <board_id> --ids-file - --yes`) |
 | `stickies` | Sticky notes |
 | `shapes` | Shapes |
